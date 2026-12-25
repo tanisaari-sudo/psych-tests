@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Проверочный тест по общей психологии</title>
+<style>
+  :root {
+    --bg: #faf6ef;
+    --card: #ffffff;
+    --accent: #9a4e08;
+    --accent-dark: #743904;
+    --accent-soft: #fff5e6;
+    --border: #e7d8c3;
+    --text: #1f1b16;
+    --muted: #6b6157;
+    --ok: #1f7a47;
+    --ok-bg: #eaf7ef;
+    --bad: #b52b27;
+    --bad-bg: #fdeeee;
+    --warn: #9a6700;
+    --warn-bg: #fff8dc;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    padding: 14px 12px 48px;
+  }
+  .wrap { max-width: 800px; margin: 0 auto; }
+  header {
+    text-align: center;
+    padding: 16px 14px 14px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 14px;
+    box-shadow: 0 2px 10px rgba(80,50,10,0.05);
+  }
+  header h1 { font-size: 1.25rem; color: var(--accent-dark); margin-bottom: 4px; }
+  header p { font-size: 0.89rem; color: var(--muted); }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 14px;
+    box-shadow: 0 2px 8px rgba(80,50,10,0.04);
+  }
+  .section-title {
+    font-size: 1.04rem;
+    font-weight: 700;
+    color: var(--accent-dark);
+    margin: 18px 0 10px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--border);
+  }
+  .variant-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .vbtn {
+    border: 2px solid var(--border);
+    background: var(--card);
+    border-radius: 12px;
+    padding: 14px 12px;
+    text-align: left;
+    cursor: pointer;
+    transition: 0.15s;
+  }
+  .vbtn:hover, .vbtn.active { border-color: var(--accent); background: var(--accent-soft); }
+  .vbtn .vt { font-weight: 700; color: var(--accent-dark); font-size: 1rem; margin-bottom: 4px; }
+  .vbtn .vd { font-size: 0.84rem; color: var(--muted); }
+  .field { margin-top: 12px; }
+  .field label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 5px; }
+  .field input {
+    width: 100%; padding: 11px 12px; border: 1.5px solid var(--border);
+    border-radius: 10px; font-size: 1rem; background: #fff;
+  }
+  .field input:focus { outline: none; border-color: var(--accent); }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    width: 100%; padding: 13px 16px; border: none; border-radius: 11px;
+    font-size: 1rem; font-weight: 700; cursor: pointer;
+    background: var(--accent); color: #fff; margin-top: 14px; transition: 0.15s;
+  }
+  .btn:hover { background: var(--accent-dark); }
+  .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+  .btn-secondary { background: #efe6d8; color: var(--accent-dark); margin-top: 10px; }
+  .btn-secondary:hover { background: #e5d7c1; }
+  .topbar {
+    position: sticky; top: 6px; z-index: 20;
+    background: rgba(255,255,255,0.96); backdrop-filter: blur(6px);
+    border: 1px solid var(--border); border-radius: 12px;
+    padding: 10px 14px; margin-bottom: 14px;
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    font-size: 0.88rem; box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+  }
+  .progress-bar { height: 6px; background: #eee3d3; border-radius: 99px; overflow: hidden; margin-top: 6px; }
+  .progress-fill { height: 100%; width: 0%; background: var(--accent); transition: width 0.2s; }
+  .qcard {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 13px; padding: 15px; margin-bottom: 12px;
+  }
+  .qhead { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 8px; }
+  .qnum { font-size: 0.82rem; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.03em; }
+  .qbadge { font-size: 0.76rem; padding: 2px 8px; border-radius: 99px; background: var(--accent-soft); color: var(--accent-dark); }
+  .qtext { font-size: 0.97rem; font-weight: 600; margin-bottom: 10px; }
+  .qsub { font-size: 0.85rem; color: var(--accent-dark); background: var(--accent-soft); padding: 7px 10px; border-radius: 8px; margin-bottom: 9px; }
+  .opt {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 10px 11px; border: 1.5px solid #ece3d5; border-radius: 10px;
+    margin-bottom: 7px; cursor: pointer; font-size: 0.94rem; transition: 0.12s;
+  }
+  .opt:hover { border-color: #d6b892; background: #fffcf7; }
+  .opt input { margin-top: 3px; width: 18px; height: 18px; accent-color: var(--accent); flex-shrink: 0; }
+  .match-row {
+    display: grid; grid-template-columns: 1fr; gap: 6px;
+    padding: 9px 10px; background: #fcfaf6; border: 1px solid #ece3d5;
+    border-radius: 10px; margin-bottom: 8px;
+  }
+  .match-left { font-size: 0.92rem; font-weight: 600; }
+  .match-row select {
+    width: 100%; padding: 9px 10px; border: 1.5px solid var(--border);
+    border-radius: 8px; font-size: 0.92rem; background: #fff;
+  }
+  textarea.open-ans {
+    width: 100%; min-height: 88px; padding: 10px 12px;
+    border: 1.5px solid var(--border); border-radius: 10px;
+    font-family: inherit; font-size: 0.95rem; resize: vertical;
+  }
+  textarea.open-ans:focus { outline: none; border-color: var(--accent); }
+  .hint { font-size: 0.83rem; color: var(--muted); margin-top: 6px; font-weight: 500; }
+  .result-banner { border-radius: 14px; padding: 18px 16px; text-align: center; margin-bottom: 14px; }
+  .result-banner.pass { background: var(--ok-bg); border: 2px solid var(--ok); color: var(--ok); }
+  .result-banner.fail { background: var(--bad-bg); border: 2px solid var(--bad); color: var(--bad); }
+  .result-banner .grade { font-size: 1.8rem; font-weight: 800; margin-bottom: 6px; }
+  .result-banner .meta { font-size: 0.95rem; color: var(--text); }
+  .stats-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px; margin-top: 12px; text-align: left;
+  }
+  .stat-box {
+    background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px;
+  }
+  .stat-box .sl { font-size: 0.8rem; color: var(--muted); }
+  .stat-box .sv { font-size: 1.15rem; font-weight: 700; color: var(--text); }
+  .rev-item {
+    border-radius: 11px; padding: 12px 13px; margin-bottom: 10px;
+    border: 1px solid var(--border); background: #fff; font-size: 0.92rem;
+  }
+  .rev-item.ok { border-left: 5px solid var(--ok); }
+  .rev-item.part { border-left: 5px solid var(--warn); }
+  .rev-item.bad { border-left: 5px solid var(--bad); }
+  .rev-etalon { margin-top: 7px; padding: 8px 10px; background: #f7f3ec; border-radius: 8px; font-size: 0.89rem; }
+  .info-box {
+    background: var(--accent-soft); border: 1px solid var(--border);
+    border-radius: 10px; padding: 10px 12px; font-size: 0.88rem;
+    color: var(--accent-dark); margin-top: 10px;
+  }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Общая психология – проверочный тест</h1>
+    <p>Самопроверка · 40 заданий (30 теоретических + 10 педагогических кейсов) · Порог зачета: 80% (32 балла)</p>
+  </header>
+
+  <section id="screen-start" class="card">
+    <p style="font-size:0.95rem;">
+      Тест предназначен для подготовки к зачету. В первой части (30 вопросов) закрытые теоретические задания перемешаны с открытыми вопросами на точные определения со слайдов. Во второй части – 10 педагогических кейсов по школьникам 1–11 классов.
+    </p>
+    <div class="info-box">
+      После завершения вы сразу увидите свою отметку (ЗАЧЕТ / НЕ ЗАЧЕТ), процент, баллы по частям и подробный разбор с эталонными определениями.
+    </div>
+    <button type="button" id="btn-start" class="btn">Начать проверочный тест</button>
+  </section>
+
+  <section id="screen-quiz" class="hidden">
+    <div class="topbar">
+      <div style="flex:1;">
+        <div><strong>Самопроверка</strong> · <span id="tb-progress">0 / 40</span></div>
+        <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+      </div>
+      <div id="tb-timer" style="font-weight:700; color:var(--accent-dark); white-space:nowrap;">00:00</div>
+    </div>
+
+    <div class="section-title">Часть 1. Теоретические вопросы и определения (30 заданий)</div>
+    <div id="theory-list"></div>
+
+    <div class="section-title">Часть 2. Педагогические кейсы: школьники 1–11 классов (10 заданий)</div>
+    <div id="cases-list"></div>
+
+    <div class="card">
+      <div id="unanswered-warn" class="info-box hidden" style="margin-top:0; margin-bottom:10px;"></div>
+      <button type="button" id="btn-submit" class="btn">Завершить и проверить ответы</button>
+    </div>
+  </section>
+
+  <section id="screen-result" class="hidden">
+    <div id="result-banner" class="result-banner">
+      <div class="grade" id="res-grade"></div>
+      <div class="meta" id="res-meta"></div>
+      <div class="stats-grid" id="res-stats"></div>
+    </div>
+    <div id="res-review"></div>
+    <button type="button" id="btn-restart" class="btn btn-secondary">Пройти еще раз</button>
+  </section>
+</div>
+
+<script>
+
+const PASS_PERCENT = 80;
+
+function decodeB64Json(b64) {
+  const bin = atob(b64);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return JSON.parse(new TextDecoder("utf-8").decode(bytes));
+}
+
+function normText(s) {
+  return String(s || "").toLowerCase().replace(/\u0451/g, "е").replace(/[^a-zа-я0-9\s-]/g, " ").replace(/\s+/g, " ").trim();
+}
+
+function gradeOpen(ansText, groups) {
+  const t = normText(ansText);
+  if (t.length < 4) return { score: 0, matched: 0, total: groups.length };
+  let matched = 0;
+  for (const grp of groups) {
+    if (grp.some(pat => new RegExp(pat, "i").test(t))) matched++;
+  }
+  let score = 0;
+  if (matched === groups.length) score = 1;
+  else if (groups.length >= 2 && matched >= Math.ceil(groups.length / 2)) score = 0.5;
+  return { score, matched, total: groups.length };
+}
+
+function gradeClosed(q, ua) {
+  if (q.type === "single") return ua === q.ans;
+  if (q.type === "multi") {
+    if (!Array.isArray(ua) || ua.length !== q.ans.length) return false;
+    const s = ua.slice().sort((a, b) => a - b);
+    return q.ans.every((v, i) => s[i] === v);
+  }
+  if (q.type === "match") {
+    return Array.isArray(ua) && ua.length === q.ans.length && q.ans.every((v, i) => ua[i] === v);
+  }
+  return false;
+}
+
+function formatTime(sec) {
+  const m = String(Math.floor(sec / 60)).padStart(2, "0");
+  const s = String(sec % 60).padStart(2, "0");
+  return m + ":" + s;
+}
+
+function renderQuestionCard(q, displayNum, answers, onChange) {
+  const card = document.createElement("div");
+  card.className = "qcard";
+  const badgeMap = {
+    single: "Один ответ",
+    multi: "Несколько ответов",
+    match: "Соответствие",
+    open: "Определение"
+  };
+  card.innerHTML = `<div class="qhead"><span class="qnum">Вопрос ${displayNum}</span><span class="qbadge">${badgeMap[q.type]}</span></div><div class="qtext">${q.text}</div>`;
+
+  if (q.type === "single") {
+    q.options.forEach((opt, oi) => {
+      const lbl = document.createElement("label");
+      lbl.className = "opt";
+      const inp = document.createElement("input");
+      inp.type = "radio";
+      inp.name = q.id;
+      inp.value = oi;
+      if (answers[q.id] === oi) inp.checked = true;
+      inp.addEventListener("change", () => { answers[q.id] = oi; onChange(); });
+      lbl.appendChild(inp);
+      const sp = document.createElement("span");
+      sp.textContent = opt;
+      lbl.appendChild(sp);
+      card.appendChild(lbl);
+    });
+  } else if (q.type === "multi") {
+    if (!Array.isArray(answers[q.id])) answers[q.id] = [];
+    q.options.forEach((opt, oi) => {
+      const lbl = document.createElement("label");
+      lbl.className = "opt";
+      const inp = document.createElement("input");
+      inp.type = "checkbox";
+      inp.value = oi;
+      if (answers[q.id].includes(oi)) inp.checked = true;
+      inp.addEventListener("change", () => {
+        const set = new Set(answers[q.id] || []);
+        if (inp.checked) set.add(oi); else set.delete(oi);
+        answers[q.id] = Array.from(set).sort((a, b) => a - b);
+        onChange();
+      });
+      lbl.appendChild(inp);
+      const sp = document.createElement("span");
+      sp.textContent = opt;
+      lbl.appendChild(sp);
+      card.appendChild(lbl);
+    });
+  } else if (q.type === "match") {
+    if (!Array.isArray(answers[q.id])) answers[q.id] = new Array(q.left.length).fill(null);
+    q.left.forEach((ltext, li) => {
+      const row = document.createElement("div");
+      row.className = "match-row";
+      const ldiv = document.createElement("div");
+      ldiv.className = "match-left";
+      ldiv.textContent = (li + 1) + ". " + ltext;
+      const sel = document.createElement("select");
+      const ph = document.createElement("option");
+      ph.value = "";
+      ph.textContent = "– Выберите соответствие –";
+      sel.appendChild(ph);
+      q.right.forEach((rtext, ri) => {
+        const o = document.createElement("option");
+        o.value = ri;
+        o.textContent = rtext;
+        if (answers[q.id][li] === ri) o.selected = true;
+        sel.appendChild(o);
+      });
+      sel.addEventListener("change", () => {
+        answers[q.id][li] = sel.value === "" ? null : Number(sel.value);
+        onChange();
+      });
+      row.appendChild(ldiv);
+      row.appendChild(sel);
+      card.appendChild(row);
+    });
+  } else if (q.type === "open") {
+    const sub = document.createElement("div");
+    sub.className = "qsub";
+    sub.textContent = "Дайте точное дословное определение, как это было на слайдах и на лекции.";
+    card.appendChild(sub);
+    const ta = document.createElement("textarea");
+    ta.className = "open-ans";
+    ta.placeholder = "Введите точное определение...";
+    ta.value = answers[q.id] || "";
+    ta.addEventListener("input", () => { answers[q.id] = ta.value; onChange(); });
+    card.appendChild(ta);
+    const hint = document.createElement("div");
+    hint.className = "hint";
+    hint.textContent = "Пишите с заглавной буквы, без буквы е с точками (используйте только букву е).";
+    card.appendChild(hint);
+  }
+  return card;
+}
+
+function isAnswered(q, val) {
+  if (q.type === "single") return typeof val === "number";
+  if (q.type === "multi") return Array.isArray(val) && val.length > 0;
+  if (q.type === "match") return Array.isArray(val) && val.length === q.left.length && val.every(x => typeof x === "number");
+  if (q.type === "open") return String(val || "").trim().length >= 3;
+  return false;
+}
+
+const VARIANT = {"title": "Проверочный тест по общей психологии (самопроверка)", "theory": [{"id": "s_t1", "type": "single", "text": "В недрах какой области знания и в какую эпоху складывалось донаучное психологическое знание (Аристотель, Гиппократ, Анаксагор, Демокрит)?", "options": ["В средневековой схоластике Европы", "В немецкой классической педагогике XVIII века", "В экспериментальной физиологии XIX века", "В философии Древней Греции"], "ans": 3, "explain": "Донаучное психологическое знание складывалось в недрах философии Древней Греции (Лекция 1, слайд 5)."}, {"id": "s_t2", "type": "single", "text": "Кто в 1879 году в Лейпциге открыл первую экспериментальную психологическую лабораторию, с которой связывают становление психологии как самостоятельной экспериментальной науки?", "options": ["Джон Уотсон", "Макс Вертгеймер", "Зигмунд Фрейд", "Вильгельм Вундт"], "ans": 3, "explain": "Вильгельм Вундт открыл экспериментальную психологическую лабораторию в Лейпциге в 1879 году."}, {"id": "s_t3", "type": "open", "text": "Дайте определение понятия «ощущения».", "model_ans": "Ощущения – отражение отдельных свойств предметов и явлений.", "groups": [["отражен"], ["отдельн[а-яa-z]*\\s+свойств"], ["предмет", "явлен"]]}, {"id": "s_t4", "type": "match", "text": "Установите соответствие между основателем психологической школы и ее названием.", "left": ["Джон Уотсон", "Зигмунд Фрейд", "Макс Вертгеймер", "Виктор Франкл"], "right": ["Логотерапия", "Гештальт-психология", "Бихевиоризм", "Психоанализ"], "ans": [2, 3, 1, 0], "explain": "Уотсон – бихевиоризм, Фрейд – психоанализ, Вертгеймер – гештальт-психология, Франкл – логотерапия."}, {"id": "s_t5", "type": "multi", "text": "Кто из перечисленных ученых представлял необихевиоризм 1930-х годов и ввел понятие промежуточной переменной?", "options": ["Альфред Адлер", "Карл Густав Юнг", "Кларк Халл", "Эдвард Толмен"], "ans": [2, 3], "explain": "Э. Толмен (когнитивная карта) и К. Халл (навык) – необихевиоризм; Адлер и Юнг – неофрейдизм."}, {"id": "s_t6", "type": "open", "text": "Дайте определение понятия «восприятие».", "model_ans": "Восприятие – отражение предметов и явлений в целом, в совокупности их свойств.", "groups": [["отражен"], ["в\\s+целом", "целостн"], ["совокупност[а-яa-z]*\\s+.*свойств", "свойств"]]}, {"id": "s_t7", "type": "single", "text": "Какие два ученых являются ключевыми представителями гуманистической психологии 1960-х годов?", "options": ["Эдвард Толмен и Кларк Халл", "Карл Роджерс и Абрахам Маслоу", "Джордж Миллер и Ульрик Найссер", "Альфред Адлер и Курт Левин"], "ans": 1, "explain": "Гуманистическая психология – К. Роджерс и А. Маслоу (Миллер и Найссер – когнитивная психология)."}, {"id": "s_t8", "type": "multi", "text": "Кто из отечественных психологов относится к московской школе (культурно-исторический и деятельностный подходы)?", "options": ["Владимир Михайлович Бехтерев", "Алексей Николаевич Леонтьев", "Лев Семенович Выготский", "Александр Романович Лурия"], "ans": [1, 2, 3], "explain": "Выготский, Леонтьев, Лурия, Божович, Эльконин – московская школа; Бехтерев и Ананьев – ленинградская школа."}, {"id": "s_t9", "type": "open", "text": "Дайте определение понятия «память».", "model_ans": "Память – способность к сохранению и воспроизведению прошлого опыта.", "groups": [["сохранен"], ["воспроизведен"], ["прошл[а-яa-z]*\\s+опыт", "опыт"]]}, {"id": "s_t10", "type": "single", "text": "Какой метод был основным в первой научной школе психологии – ассоцианизме (XVIII–XIX вв.)?", "options": ["Интроспекция (самонаблюдение)", "Феноменологический метод", "Ассоциативный метод", "Естественный эксперимент"], "ans": 0, "explain": "В ассоцианизме предметом было сознание, единицей – ощущения, основным методом – интроспекция."}, {"id": "s_t11", "type": "multi", "text": "Какие функции выполняют принципы науки (по лекции 2)?", "options": ["Необходимы для объяснения уже полученных данных", "Указывают на то, как необходимо изучать предмет данной науки", "Заменяют собой все эмпирические методы", "Определяют перечень всех психических процессов человека"], "ans": [0, 1], "explain": "Две функции принципов науки (слайд 4): указывают, как изучать предмет, и необходимы для объяснения полученных данных."}, {"id": "s_t12", "type": "open", "text": "Дайте определение понятия «мышление (интеллект)».", "model_ans": "Мышление (интеллект) – отражение связей между предметами и явлениями (решение двухфазных задач).", "groups": [["отражен"], ["связ[а-яa-z]*\\s+между\\s+предмет", "связ[а-яa-z]*\\s+.*предмет", "двухфазн"]]}, {"id": "s_t13", "type": "match", "text": "Соотнесите линию развития в психологии с ее содержанием.", "left": ["Онтогенез", "Филогенез", "Персоногенез"], "right": ["Развитие личности под влиянием самой себя", "Развитие человечества и общества от первых стадий до современности", "Развитие человека от рождения и до старости"], "ans": [2, 1, 0], "explain": "Три линии развития (Лекция 2, слайд 13): онтогенез, филогенез, персоногенез."}, {"id": "s_t14", "type": "single", "text": "К какой из трех основных групп детерминизма относятся социодетерминизм, психодетерминизм и биологический детерминизм?", "options": ["К личностному принципу", "К каузальному детерминизму", "К целевому детерминизму", "К статистическому детерминизму"], "ans": 1, "explain": "Социо-, психо- и биологический детерминизм – разновидности каузального детерминизма (пункты 1.1, 1.2, 1.3)."}, {"id": "s_t15", "type": "open", "text": "Дайте определение понятия «воображение».", "model_ans": "Воображение – способность человека к спонтанному созданию или преднамеренному построению образов, представлений, идей объектов, которые в пережитом опыте воображающего в целостном виде ранее не воспринимались или вообще не могут быть восприняты посредством органов чувств.", "groups": [["создан", "построен"], ["образ", "представлен", "иде"], ["ранее\\s+не\\s+восприним", "не\\s+восприним", "опыт", "нов[а-яa-z]*\\s+образ"]]}, {"id": "s_t16", "type": "single", "text": "Какие два метода выделены как основные в классификации С. Л. Рубинштейна?", "options": ["Организационные и эмпирические методы", "Тесты и опросные методы", "Наблюдение и эксперимент", "Моделирование и изучение продуктов деятельности"], "ans": 2, "explain": "По С. Л. Рубинштейну основные методы – наблюдение и эксперимент."}, {"id": "s_t17", "type": "multi", "text": "Какие из перечисленных групп методов входят в классификацию Б. Г. Ананьева?", "options": ["Организационные", "Вспомогательные", "Эмпирические", "Методы обработки данных"], "ans": [0, 2, 3], "explain": "У Б. Г. Ананьева 4 группы: организационные, эмпирические, методы обработки, интерпретационные («вспомогательные» – у Рубинштейна)."}, {"id": "s_t18", "type": "open", "text": "Дайте определение каузального детерминизма.", "model_ans": "Каузальный детерминизм – любое явление можно познать, изучая причину, его вызвавшую. Любое явление имеет свою причину.", "groups": [["любо[а-яa-z]*\\s+явлен", "явлен", "позна"], ["причин"]]}, {"id": "s_t19", "type": "single", "text": "Кто является автором основополагающего труда «Проблемы развития психики»?", "options": ["Лев Семенович Выготский", "Сергей Леонидович Рубинштейн", "Борис Герасимович Ананьев", "Алексей Николаевич Леонтьев"], "ans": 3, "explain": "А. Н. Леонтьев – основоположник изучения психики в отечественной психологии, автор книги «Проблемы развития психики»."}, {"id": "s_t20", "type": "match", "text": "Соотнесите досознательную стадию развития психики по А. Н. Леонтьеву с формой поведения.", "left": ["Элементарная сенсорная психика", "Перцептивная психика", "Интеллект (ручное мышление)"], "right": ["Интеллектуальное поведение", "Научение (приобретенная форма – навык)", "Инстинкт"], "ans": [2, 1, 0], "explain": "Сенсорная – инстинкт, перцептивная – научение (навык), интеллект – интеллектуальное поведение."}, {"id": "s_t21", "type": "open", "text": "Дайте определение понятия «психика» (любое из двух определений со слайдов лекции 3).", "model_ans": "Психика – это форма отражения действительности, возникающая на поздних этапах эволюции, основной функцией которой является адаптация организмов к изменяющимся условиям (или: свойство высокоорганизованных материальных тел отражать своими состояниями объективную, независимую от них действительность).", "groups": [["отражен", "отража"], ["действительност", "реальност"], ["адаптац", "эволюц", "высокоорганизован", "материальн"]]}, {"id": "s_t22", "type": "single", "text": "Какой ученый проводил классические опыты с человекообразной обезьяной, ящиками и бананом для изучения интеллектуального поведения и инсайта?", "options": ["Вольфганг Келер", "Курт Левин", "Жан Пиаже", "Эдвард Толмен"], "ans": 0, "explain": "Опыты с обезьяной, ящиками и бананом (инсайт, двухфазные задачи) проводил Вольфганг Келер."}, {"id": "s_t23", "type": "single", "text": "Что является базовым фактором развития сознания в онтогенезе (в отличие от филогенеза)?", "options": ["Речь, формирующаяся в совместной деятельности со взрослым", "Первобытная охота и изготовление орудий труда", "Врожденная раздражимость организма", "Инстинктивное поведение"], "ans": 0, "explain": "В онтогенезе базовый фактор развития сознания – речь; в филогенезе – коллективная деятельность."}, {"id": "s_t24", "type": "open", "text": "Дайте определение понятия «сознание».", "model_ans": "Сознание – высшая форма отражения действительности, присущая только человеку.", "groups": [["высш[а-яa-z]*\\s+форм"], ["отражен"], ["человек"]]}, {"id": "s_t25", "type": "single", "text": "Укажите правильную последовательность этапов деятельности (по лекции 3).", "options": ["Исполнение – контроль – планирование", "Мотивация – целеполагание – оценка", "Контроль – планирование – исполнение", "Планирование – исполнение – контроль"], "ans": 3, "explain": "Этапы деятельности (слайд 59): планирование, исполнение, контроль."}, {"id": "s_t26", "type": "multi", "text": "Какие характеристики в категориальной схеме личности относятся к биологическому уровню?", "options": ["Способности", "Характер", "Темперамент", "Задатки"], "ans": [2, 3], "explain": "К биологическому относятся темперамент и задатки; к социальному – характер и способности."}, {"id": "s_t27", "type": "open", "text": "Дайте определение понятия «деятельность».", "model_ans": "Деятельность – специфически человеческий вид активности, направленный на преобразование окружающего мира и самого человека.", "groups": [["активност"], ["преобразован"], ["мир", "окружающ", "человек"]]}, {"id": "s_t28", "type": "single", "text": "Кто из психологов выделил в структуре личности три блока: направленность; знания, умения и навыки; индивидуально-типологические особенности?", "options": ["Карл Густав Юнг", "Сергей Леонидович Рубинштейн", "Зигмунд Фрейд", "Абрахам Маслоу"], "ans": 1, "explain": "С. Л. Рубинштейн выделил направленность, ЗУН и индивидуально-типологические особенности."}, {"id": "s_t29", "type": "single", "text": "Какой вид деятельности, согласно схеме лекции 3, становится ведущим с 4–5 класса до юношеского возраста?", "options": ["Игровая деятельность", "Трудовая деятельность", "Коммуникационная деятельность (общение)", "Предметно-манипулятивная деятельность"], "ans": 2, "explain": "В 7–9 лет ведущая – учебная, с 4–5 класса до юношеского возраста – коммуникационная деятельность (общение)."}, {"id": "s_t30", "type": "open", "text": "Дайте определение понятия «личность».", "model_ans": "Личность – совокупность социально обусловленных свойств человека.", "groups": [["совокупност", "систем"], ["социальн"], ["свойств", "качеств"]]}], "cases": [{"id": "s_c1", "type": "single", "text": "В 1 классе учительница в начале каждого урока проговаривает: «Положите пенал на край парты, откройте тетрадь, отступите четыре клеточки». К 5 классу эти же ученики выполняют все действия молча и без напоминаний. Какое положение отечественной психологии иллюстрирует эта динамика?", "options": ["Культурно-историческое формирование высших психических функций через опосредование словом (Л. С. Выготский)", "Схему «стимул – реакция» классического бихевиоризма (Дж. Уотсон)", "Закон соотношения фигуры и фона (М. Вертгеймер)", "Биологическое созревание безусловных рефлексов"], "ans": 0, "explain": "Внешняя регуляция словом взрослого постепенно переходит во внутреннюю саморегуляцию – так формируются произвольные высшие психические функции (Л. С. Выготский)."}, {"id": "s_c2", "type": "single", "text": "Десятиклассница еще до начала пробного ЕГЭ подробно представила в голове, как забывает формулы и проваливает работу. На сам экзамен она пришла с дрожащими руками и плохим настроением, хотя еще даже не видела вариант. Какой вид детерминизма проявляется в этой ситуации?", "options": ["Психодетерминизм", "Социодетерминизм", "Статистический детерминизм", "Биологический детерминизм"], "ans": 0, "explain": "Причиной эмоционального состояния выступило другое психическое явление (собственные образы и мысли)."}, {"id": "s_c3", "type": "single", "text": "Ученик 11 класса отказался от части прогулок с друзьями и каждый вечер решает задачи по профильной математике, потому что хочет поступить на бюджет в выбранный вуз. Какой вид детерминизма объясняет организацию его поведения?", "options": ["Целевой детерминизм", "Каузальный детерминизм", "Статистический детерминизм", "Биологический детерминизм"], "ans": 0, "explain": "Поведение определяется будущим результатом, которого еще нет, но который представлен в сознании."}, {"id": "s_c4", "type": "single", "text": "Два учителя истории ведут урок в параллельных 7 классах по одному и тому же конспекту и учебнику. Первый строит урок через быструю дискуссию и смену форматов каждые 7 минут, второй – через спокойный последовательный разбор источников. Какую сторону принципа единства сознания и деятельности показывает этот пример?", "options": ["Деятельность не зависит от особенностей того, кто ее выполняет", "Личность влияет на деятельность и обусловливает ее специфику", "Сознание полностью определяется только детскими играми", "Психические особенности задаются исключительно наследственностью"], "ans": 1, "explain": "Вторая часть принципа: во взрослом возрасте личность влияет на деятельность и придает ей индивидуальную специфику."}, {"id": "s_c5", "type": "single", "text": "Студентка-практикантка пришла на урок в 4 класс, села за последнюю парту и, не вмешиваясь в ход занятия, фиксировала в бланке, как часто дети поднимают руку. К какому виду метода относится ее работа и какой риск для нее характерен?", "options": ["Естественный эксперимент; невозможно повторить урок в другом классе", "Невключенное наблюдение; часть проявлений может остаться незамеченной или вообще не проявиться за один урок", "Включенное наблюдение; высокий риск искажения данных из-за собственных эмоций участника", "Лабораторный эксперимент; искусственность обстановки искажает ответы детей"], "ans": 1, "explain": "Невключенное наблюдение сохраняет естественность, но исследователь не вмешивается и нужные проявления могут не возникнуть."}, {"id": "s_c6", "type": "single", "text": "Учитель 6 класса хочет проверить, помогает ли цветное выделение правил лучше запоминать орфограммы. В классе 6А он раздает обычные черно-белые памятки, а в 6Б – цветные, не сообщая детям об исследовании и не меняя привычный ход урока. Какой метод использует учитель?", "options": ["Невключенное наблюдение", "Лабораторный эксперимент", "Интроспекцию", "Естественный эксперимент"], "ans": 3, "explain": "Создаются контролируемые условия (разные памятки), но деятельность остается для школьников привычной."}, {"id": "s_c7", "type": "single", "text": "На уроке русского языка в 8 классе учитель объявляет: «Завтра диктант». Все ученики понимают, что им предстоит писать текст под диктовку, но у одного это вызывает спокойное рабочее отношение, а у другого – сильную тревогу после прошлогодней двойки. Через какую пару понятий из лекции о сознании объясняется эта разница?", "options": ["Действие и операция", "Значение и личностный смысл", "Ощущение и восприятие", "Раздражимость и чувствительность"], "ans": 1, "explain": "Общепринятое значение слова «диктант» одинаково, а личностный смысл у каждого ученика свой."}, {"id": "s_c8", "type": "single", "text": "Ученик 9 класса должен подготовить презентацию по биологии. Дома сломался ноутбук, поэтому он делает слайды с телефона, используя мобильное приложение. Что в структуре его деятельности осталось прежним, а что изменилось?", "options": ["Цель осталась прежней, а задача и операции изменились", "Изменилась цель, а операции остались прежними", "Изменились и цель, и потребность, а задача осталась прежней", "Цель и операции остались прежними, изменился только мотив"], "ans": 0, "explain": "Одна и та же цель (сделать презентацию) в новых условиях превращается в другую задачу и требует иных операций."}, {"id": "s_c9", "type": "single", "text": "Семиклассник обычно безошибочно решает задачи по алгебре, но на седьмом уроке в пятницу после контрольной по физике допускает три грубые арифметические ошибки. Почему учитель будет неправ, если на этом основании заявит об отсутствии у ученика математических способностей?", "options": ["Учитель перепутал временное психическое состояние (усталость) с устойчивым психическим свойством (способностями)", "Учитель перепутал биологический детерминизм с целевым", "Учитель перепутал психическое образование (навык) с психическим процессом", "Арифметические ошибки всегда говорят об отсутствии задатков"], "ans": 0, "explain": "Прежде чем судить об устойчивых свойствах (способностях), нужно учитывать текущее психическое состояние человека."}, {"id": "s_c10", "type": "single", "text": "На уроке литературы в 3 классе учитель попросил закрыть глаза, потрогать лежащий в мешочке предмет и назвать, что это. Один ученик сначала сказал: «Холодный, гладкий, круглый», а через секунду добавил: «Это яблоко!». Переход от какого познавательного процесса к какому здесь произошел?", "options": ["От памяти к воображению", "От ощущений к восприятию", "От восприятия к раздражимости", "От мышления к инстинкту"], "ans": 1, "explain": "Отдельные свойства (холодный, гладкий, круглый) – ощущения; целостный образ предмета (яблоко) – восприятие."}]};
+let answers = {};
+let startedAt = null;
+let timerId = null;
+
+function allQuestions() { return VARIANT.theory.concat(VARIANT.cases); }
+
+function updateProgress() {
+  const all = allQuestions();
+  const cnt = all.filter(q => isAnswered(q, answers[q.id])).length;
+  document.getElementById("tb-progress").textContent = cnt + " / " + all.length;
+  document.getElementById("progress-fill").style.width = Math.round((cnt / all.length) * 100) + "%";
+  try { localStorage.setItem("psych_self_v2", JSON.stringify(answers)); } catch (e) {}
+}
+
+function renderAll() {
+  const tl = document.getElementById("theory-list");
+  const cl = document.getElementById("cases-list");
+  tl.innerHTML = "";
+  cl.innerHTML = "";
+  VARIANT.theory.forEach((q, i) => tl.appendChild(renderQuestionCard(q, i + 1, answers, updateProgress)));
+  VARIANT.cases.forEach((q, i) => cl.appendChild(renderQuestionCard(q, 31 + i, answers, updateProgress)));
+  updateProgress();
+}
+
+document.getElementById("btn-start").addEventListener("click", () => {
+  try {
+    const saved = localStorage.getItem("psych_self_v2");
+    if (saved) answers = JSON.parse(saved) || {};
+  } catch (e) { answers = {}; }
+  startedAt = Date.now();
+  document.getElementById("screen-start").classList.add("hidden");
+  document.getElementById("screen-quiz").classList.remove("hidden");
+  renderAll();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  if (timerId) clearInterval(timerId);
+  timerId = setInterval(() => {
+    document.getElementById("tb-timer").textContent = formatTime(Math.floor((Date.now() - startedAt) / 1000));
+  }, 1000);
+});
+
+document.getElementById("btn-submit").addEventListener("click", () => {
+  const all = allQuestions();
+  const cnt = all.filter(q => isAnswered(q, answers[q.id])).length;
+  const warn = document.getElementById("unanswered-warn");
+  if (cnt < all.length && !confirm(`Вы ответили на ${cnt} из ${all.length} заданий. Завершить тест сейчас?`)) {
+    warn.textContent = `Осталось без ответа заданий: ${all.length - cnt}.`;
+    warn.classList.remove("hidden");
+    return;
+  }
+  warn.classList.add("hidden");
+  if (timerId) clearInterval(timerId);
+  const elapsed = Math.floor((Date.now() - startedAt) / 1000);
+
+  let theoryClosed = 0, theoryOpen = 0, casesScore = 0;
+  const review = document.getElementById("res-review");
+  review.innerHTML = `<div class="section-title">Разбор ответов и эталонные определения</div>`;
+
+  all.forEach((q, idx) => {
+    const num = idx + 1;
+    const isCase = idx >= 30;
+    const div = document.createElement("div");
+    if (q.type === "open") {
+      const ua = answers[q.id] || "";
+      const g = gradeOpen(ua, q.groups);
+      theoryOpen += g.score;
+      const cls = g.score === 1 ? "ok" : g.score === 0.5 ? "part" : "bad";
+      const lbl = g.score === 1 ? "Зачтено (+1)" : g.score === 0.5 ? "Частично (+0.5)" : "Не зачтено (0)";
+      div.className = "rev-item " + cls;
+      div.innerHTML = `<div><strong>${num}. ${q.text}</strong></div>
+        <div style="margin-top:4px;"><strong>Ваш ответ:</strong> ${ua ? ua.replace(/</g, "&lt;") : "<em>пусто</em>"}</div>
+        <div style="margin-top:4px; font-weight:600;">Оценка: ${lbl} (ключевых блоков: ${g.matched} из ${g.total})</div>
+        <div class="rev-etalon"><strong>Эталон со слайда:</strong> ${q.model_ans}</div>`;
+    } else {
+      const ok = gradeClosed(q, answers[q.id]);
+      if (ok) { if (isCase) casesScore++; else theoryClosed++; }
+      let rightText = "";
+      let userText = "";
+      const ua = answers[q.id];
+      if (q.type === "single") {
+        rightText = q.options[q.ans];
+        userText = typeof ua === "number" ? q.options[ua] : "не выбран";
+      } else if (q.type === "multi") {
+        rightText = q.ans.map(i => q.options[i]).join("; ");
+        userText = (Array.isArray(ua) && ua.length) ? ua.map(i => q.options[i]).join("; ") : "не выбрано";
+      } else if (q.type === "match") {
+        rightText = q.left.map((l, i) => `${l} – ${q.right[q.ans[i]]}`).join("; ");
+        userText = (Array.isArray(ua) && ua.some(x => typeof x === "number"))
+          ? q.left.map((l, i) => `${l} – ${typeof ua[i] === "number" ? q.right[ua[i]] : "не выбрано"}`).join("; ")
+          : "не выбрано";
+      }
+      div.className = "rev-item " + (ok ? "ok" : "bad");
+      div.innerHTML = `<div><strong>${num}. ${q.text}</strong></div>
+        <div style="margin-top:4px;"><strong>Ваш ответ:</strong> ${userText}</div>
+        <div style="margin-top:4px; color:${ok ? 'var(--ok)' : 'var(--bad)'}; font-weight:600;">${ok ? 'Верно (+1)' : 'Неверно (0)'}</div>
+        <div class="rev-etalon"><strong>Верный ответ:</strong> ${rightText}${q.explain ? '<br><em>' + q.explain + '</em>' : ''}</div>`;
+    }
+    review.appendChild(div);
+  });
+
+  const total = theoryClosed + theoryOpen + casesScore;
+  const percent = Math.round((total / 40) * 100);
+  const passed = percent >= PASS_PERCENT;
+  try { localStorage.removeItem("psych_self_v2"); } catch (e) {}
+
+  const banner = document.getElementById("result-banner");
+  banner.className = "result-banner " + (passed ? "pass" : "fail");
+  document.getElementById("res-grade").textContent = passed ? "ЗАЧЕТ" : "НЕ ЗАЧЕТ";
+  document.getElementById("res-meta").innerHTML = `Результат: <strong>${percent}%</strong> (${total} из 40 баллов) · Время: ${formatTime(elapsed)}`;
+  document.getElementById("res-stats").innerHTML = `
+    <div class="stat-box"><div class="sl">Теория (закрытые)</div><div class="sv">${theoryClosed} / 20</div></div>
+    <div class="stat-box"><div class="sl">Определения (открытые)</div><div class="sv">${theoryOpen} / 10</div></div>
+    <div class="stat-box"><div class="sl">Педагогические кейсы</div><div class="sv">${casesScore} / 10</div></div>
+  `;
+
+  document.getElementById("screen-quiz").classList.add("hidden");
+  document.getElementById("screen-result").classList.remove("hidden");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+document.getElementById("btn-restart").addEventListener("click", () => {
+  answers = {};
+  document.getElementById("screen-result").classList.add("hidden");
+  document.getElementById("screen-start").classList.remove("hidden");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+</script>
+</body>
+</html>
