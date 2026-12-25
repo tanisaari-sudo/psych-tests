@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Проверочный тест по возрастной психологии</title>
+<style>
+  :root {
+    --bg: #faf6ef; --card: #ffffff; --accent: #9a4e08; --accent-dark: #743904;
+    --accent-soft: #fff5e6; --border: #e7d8c3; --text: #1f1b16; --muted: #6b6157;
+    --ok: #1f7a47; --ok-bg: #eaf7ef; --bad: #b52b27; --bad-bg: #fdeeee;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; padding: 14px 12px 48px; }
+  .wrap { max-width: 800px; margin: 0 auto; }
+  header { text-align: center; padding: 16px 14px 14px; background: var(--card); border: 1px solid var(--border); border-radius: 14px; margin-bottom: 14px; box-shadow: 0 2px 10px rgba(80,50,10,0.05); }
+  header h1 { font-size: 1.25rem; color: var(--accent-dark); margin-bottom: 4px; }
+  header p { font-size: 0.89rem; color: var(--muted); }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px; margin-bottom: 14px; box-shadow: 0 2px 8px rgba(80,50,10,0.04); }
+  .section-title { font-size: 1.04rem; font-weight: 700; color: var(--accent-dark); margin: 18px 0 10px; padding-bottom: 6px; border-bottom: 2px solid var(--border); }
+  .variant-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 10px; }
+  .vbtn { border: 2px solid var(--border); background: var(--card); border-radius: 12px; padding: 14px 12px; text-align: left; cursor: pointer; transition: 0.15s; }
+  .vbtn:hover, .vbtn.active { border-color: var(--accent); background: var(--accent-soft); }
+  .vbtn .vt { font-weight: 700; color: var(--accent-dark); font-size: 1rem; margin-bottom: 4px; }
+  .vbtn .vd { font-size: 0.84rem; color: var(--muted); }
+  .field { margin-top: 12px; }
+  .field label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 5px; }
+  .field input { width: 100%; padding: 11px 12px; border: 1.5px solid var(--border); border-radius: 10px; font-size: 1rem; background: #fff; }
+  .field input:focus { outline: none; border-color: var(--accent); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 13px 16px; border: none; border-radius: 11px; font-size: 1rem; font-weight: 700; cursor: pointer; background: var(--accent); color: #fff; margin-top: 14px; transition: 0.15s; }
+  .btn:hover { background: var(--accent-dark); }
+  .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+  .btn-secondary { background: #efe6d8; color: var(--accent-dark); margin-top: 10px; }
+  .btn-secondary:hover { background: #e5d7c1; }
+  .topbar { position: sticky; top: 6px; z-index: 20; background: rgba(255,255,255,0.96); backdrop-filter: blur(6px); border: 1px solid var(--border); border-radius: 12px; padding: 10px 14px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 0.88rem; box-shadow: 0 3px 12px rgba(0,0,0,0.06); }
+  .progress-bar { height: 6px; background: #eee3d3; border-radius: 99px; overflow: hidden; margin-top: 6px; }
+  .progress-fill { height: 100%; width: 0%; background: var(--accent); transition: width 0.2s; }
+  .qcard { background: var(--card); border: 1px solid var(--border); border-radius: 13px; padding: 15px; margin-bottom: 12px; }
+  .qhead { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 8px; }
+  .qnum { font-size: 0.82rem; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.03em; }
+  .qbadge { font-size: 0.76rem; padding: 2px 8px; border-radius: 99px; background: var(--accent-soft); color: var(--accent-dark); }
+  .qtext { font-size: 0.97rem; font-weight: 600; margin-bottom: 10px; }
+  .opt { display: flex; align-items: flex-start; gap: 10px; padding: 10px 11px; border: 1.5px solid #ece3d5; border-radius: 10px; margin-bottom: 7px; cursor: pointer; font-size: 0.94rem; transition: 0.12s; }
+  .opt:hover { border-color: #d6b892; background: #fffcf7; }
+  .opt input { margin-top: 3px; width: 18px; height: 18px; accent-color: var(--accent); flex-shrink: 0; }
+  .match-row { display: grid; grid-template-columns: 1fr; gap: 6px; padding: 9px 10px; background: #fcfaf6; border: 1px solid #ece3d5; border-radius: 10px; margin-bottom: 8px; }
+  .match-left { font-size: 0.92rem; font-weight: 600; }
+  .match-row select { width: 100%; padding: 9px 10px; border: 1.5px solid var(--border); border-radius: 8px; font-size: 0.92rem; background: #fff; }
+  .result-banner { border-radius: 14px; padding: 18px 16px; text-align: center; margin-bottom: 14px; }
+  .result-banner.pass { background: var(--ok-bg); border: 2px solid var(--ok); color: var(--ok); }
+  .result-banner.fail { background: var(--bad-bg); border: 2px solid var(--bad); color: var(--bad); }
+  .result-banner .grade { font-size: 1.8rem; font-weight: 800; margin-bottom: 6px; }
+  .result-banner .meta { font-size: 0.95rem; color: var(--text); }
+  .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-top: 12px; text-align: left; }
+  .stat-box { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+  .stat-box .sl { font-size: 0.8rem; color: var(--muted); }
+  .stat-box .sv { font-size: 1.15rem; font-weight: 700; color: var(--text); }
+  .rev-item { border-radius: 11px; padding: 12px 13px; margin-bottom: 10px; border: 1px solid var(--border); background: #fff; font-size: 0.92rem; }
+  .rev-item.ok { border-left: 5px solid var(--ok); }
+  .rev-item.bad { border-left: 5px solid var(--bad); }
+  .rev-etalon { margin-top: 7px; padding: 8px 10px; background: #f7f3ec; border-radius: 8px; font-size: 0.89rem; }
+  .info-box { background: var(--accent-soft); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-size: 0.88rem; color: var(--accent-dark); margin-top: 10px; }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Возрастная психология – проверочный тест</h1>
+    <p>Самопроверка · 40 заданий (30 теоретических + 10 возрастных и школьных кейсов) · Порог зачета: 80% (32 балла)</p>
+  </header>
+
+  <section id="screen-start" class="card">
+    <p style="font-size:0.95rem;">
+      Тест предназначен для подготовки к зачету по возрастной психологии и психологии развития (лекции 1–3). В первой части – 30 теоретических вопросов (одиночный, множественный выбор и соответствие), во второй части – 10 практических кейсов по детям и школьникам.
+    </p>
+    <div class="info-box">
+      После завершения вы сразу увидите свою отметку (ЗАЧЕТ / НЕЗАЧЕТ), процент, баллы по частям и подробный разбор каждого вопроса.
+    </div>
+    <button type="button" id="btn-start" class="btn">Начать проверочный тест</button>
+  </section>
+
+  <section id="screen-quiz" class="hidden">
+    <div class="topbar">
+      <div style="flex:1;">
+        <div><strong>Самопроверка</strong> · <span id="tb-progress">0 / 40</span></div>
+        <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+      </div>
+      <div id="tb-timer" style="font-weight:700; color:var(--accent-dark); white-space:nowrap;">00:00</div>
+    </div>
+
+    <div class="section-title">Часть 1. Теоретические вопросы (30 заданий)</div>
+    <div id="theory-list"></div>
+
+    <div class="section-title">Часть 2. Возрастные и педагогические кейсы (10 заданий)</div>
+    <div id="cases-list"></div>
+
+    <div class="card">
+      <div id="unanswered-warn" class="info-box hidden" style="margin-top:0; margin-bottom:10px;"></div>
+      <button type="button" id="btn-submit" class="btn">Завершить и проверить ответы</button>
+    </div>
+  </section>
+
+  <section id="screen-result" class="hidden">
+    <div id="result-banner" class="result-banner">
+      <div class="grade" id="res-grade"></div>
+      <div class="meta" id="res-meta"></div>
+      <div class="stats-grid" id="res-stats"></div>
+    </div>
+    <div id="res-review"></div>
+    <button type="button" id="btn-restart" class="btn btn-secondary">Пройти еще раз</button>
+  </section>
+</div>
+
+<script>
+
+const PASS_PERCENT = 80;
+
+function decodeB64Json(b64) {
+  const bin = atob(b64);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return JSON.parse(new TextDecoder("utf-8").decode(bytes));
+}
+
+function gradeClosed(q, ua) {
+  if (q.type === "single") return ua === q.ans;
+  if (q.type === "multi") {
+    if (!Array.isArray(ua) || ua.length !== q.ans.length) return false;
+    const s = ua.slice().sort((a, b) => a - b);
+    return q.ans.every((v, i) => s[i] === v);
+  }
+  if (q.type === "match") {
+    return Array.isArray(ua) && ua.length === q.ans.length && q.ans.every((v, i) => ua[i] === v);
+  }
+  return false;
+}
+
+function formatTime(sec) {
+  return String(Math.floor(sec / 60)).padStart(2, "0") + ":" + String(sec % 60).padStart(2, "0");
+}
+
+function renderQuestionCard(q, displayNum, answers, onChange) {
+  const card = document.createElement("div");
+  card.className = "qcard";
+  const badgeMap = { single: "Один ответ", multi: "Несколько ответов", match: "Соответствие" };
+  card.innerHTML = `<div class="qhead"><span class="qnum">Вопрос ${displayNum}</span><span class="qbadge">${badgeMap[q.type]}</span></div><div class="qtext">${q.text}</div>`;
+
+  if (q.type === "single") {
+    q.options.forEach((opt, oi) => {
+      const lbl = document.createElement("label");
+      lbl.className = "opt";
+      const inp = document.createElement("input");
+      inp.type = "radio";
+      inp.name = q.id;
+      inp.value = oi;
+      if (answers[q.id] === oi) inp.checked = true;
+      inp.addEventListener("change", () => { answers[q.id] = oi; onChange(); });
+      lbl.appendChild(inp);
+      const sp = document.createElement("span");
+      sp.textContent = opt;
+      lbl.appendChild(sp);
+      card.appendChild(lbl);
+    });
+  } else if (q.type === "multi") {
+    if (!Array.isArray(answers[q.id])) answers[q.id] = [];
+    q.options.forEach((opt, oi) => {
+      const lbl = document.createElement("label");
+      lbl.className = "opt";
+      const inp = document.createElement("input");
+      inp.type = "checkbox";
+      inp.value = oi;
+      if (answers[q.id].includes(oi)) inp.checked = true;
+      inp.addEventListener("change", () => {
+        const set = new Set(answers[q.id] || []);
+        if (inp.checked) set.add(oi); else set.delete(oi);
+        answers[q.id] = Array.from(set).sort((a, b) => a - b);
+        onChange();
+      });
+      lbl.appendChild(inp);
+      const sp = document.createElement("span");
+      sp.textContent = opt;
+      lbl.appendChild(sp);
+      card.appendChild(lbl);
+    });
+  } else if (q.type === "match") {
+    if (!Array.isArray(answers[q.id])) answers[q.id] = new Array(q.left.length).fill(null);
+    q.left.forEach((ltext, li) => {
+      const row = document.createElement("div");
+      row.className = "match-row";
+      const ldiv = document.createElement("div");
+      ldiv.className = "match-left";
+      ldiv.textContent = (li + 1) + ". " + ltext;
+      const sel = document.createElement("select");
+      const ph = document.createElement("option");
+      ph.value = "";
+      ph.textContent = "– Выберите соответствие –";
+      sel.appendChild(ph);
+      q.right.forEach((rtext, ri) => {
+        const o = document.createElement("option");
+        o.value = ri;
+        o.textContent = rtext;
+        if (answers[q.id][li] === ri) o.selected = true;
+        sel.appendChild(o);
+      });
+      sel.addEventListener("change", () => {
+        answers[q.id][li] = sel.value === "" ? null : Number(sel.value);
+        onChange();
+      });
+      row.appendChild(ldiv);
+      row.appendChild(sel);
+      card.appendChild(row);
+    });
+  }
+  return card;
+}
+
+function isAnswered(q, val) {
+  if (q.type === "single") return typeof val === "number";
+  if (q.type === "multi") return Array.isArray(val) && val.length > 0;
+  if (q.type === "match") return Array.isArray(val) && val.length === q.left.length && val.every(x => typeof x === "number");
+  return false;
+}
+
+const VARIANT = {"title": "Проверочный тест по возрастной психологии (самопроверка)", "theory": [{"id": "vs_t1", "type": "single", "text": "Какое событие 1881–1882 годов принято считать датой рождения возрастной психологии?", "options": ["Открытие экспериментальной лаборатории Вильгельма Вундта", "Появление отдельного направления «Психология развития»", "Выход книги Вильгельма Терри Прейера «Душа ребенка»", "Публикация периодизации психического развития Д. Б. Эльконина"], "ans": 2, "explain": "1879 год – лаборатория Вундта, 1881–1882 – книга Прейера «Душа ребенка» (рождение возрастной психологии), 1980-е – выделение психологии развития."}, {"id": "vs_t2", "type": "single", "text": "Что является предметом психологии развития в отличие от возрастной психологии?", "options": ["Общие закономерности психического развития человека в онтогенезе", "Методы обучения и воспитания в образовательном процессе", "Возрастные особенности развития психики на отдельных этапах жизни", "Нарушения нормативного психического развития в детском возрасте"], "ans": 0, "explain": "Предмет психологии развития – общие закономерности психического развития человека в онтогенезе (Лекция 1, слайд 3)."}, {"id": "vs_t3", "type": "single", "text": "Какой смысл вкладывается в понятие «норма» психического развития в возрастной психологии?", "options": ["Набор врожденных реакций, закрепленных генетической программой", "Указание на высшие достижения и возможности данного возраста", "Минимальный уровень умений для перехода на следующую ступень", "Усредненный показатель, характерный для большинства сверстников"], "ans": 1, "explain": "В возрастной психологии норма – указание на высшие достижения и возможности данного возраста."}, {"id": "vs_t4", "type": "match", "text": "Соотнесите базовую категорию возрастной психологии с ее содержанием.", "left": ["Развитие", "Рост", "Созревание"], "right": ["Запрограммированный процесс изменения организма по генетическому плану", "Количественные изменения размеров и функциональных возможностей органов", "Качественные изменения и преобразование структуры системы в целом"], "ans": [2, 1, 0], "explain": "Развитие – качественная перестройка системы, рост – количественные изменения, созревание – реализация генетического плана."}, {"id": "vs_t5", "type": "multi", "text": "Какие три фактора психического развития выделяются в первой лекции?", "options": ["Среда", "Наследственность", "Социальный возраст", "Активность личности"], "ans": [0, 1, 3], "explain": "Три фактора развития: наследственность, среда и активность личности."}, {"id": "vs_t6", "type": "single", "text": "Какой аспект возраста отражает соответствие прав, обязанностей и социальных ролей человека ожиданиям общества?", "options": ["Психологический возраст", "Хронологический возраст", "Биологический возраст", "Социальный возраст"], "ans": 3, "explain": "Социальный возраст – соответствие положения и ролей человека требованиям общества (школьник, студент, специалист)."}, {"id": "vs_t7", "type": "match", "text": "Соотнесите зарубежного ученого с направлением, которое он представлял.", "left": ["Беррес Скиннер", "Альберт Бандура", "Зигмунд Фрейд", "Эрик Эриксон"], "right": ["Психоанализ", "Теория социального научения", "Эпигенетический подход", "Теория оперантного научения"], "ans": [3, 1, 0, 2], "explain": "Скиннер – оперантное научение, Бандура – социальное научение, Фрейд – психоанализ, Эриксон – эпигенетический подход."}, {"id": "vs_t8", "type": "multi", "text": "Кто из перечисленных ученых развивал теорию конвергенции социальных и биологических факторов?", "options": ["Жан Пиаже", "Уильям Штерн", "Анри Валлон", "Эрик Эриксон"], "ans": [0, 1, 2], "explain": "Теория конвергенции (Лекция 2, слайд 2): У. Штерн, Ж. Пиаже, А. Валлон."}, {"id": "vs_t9", "type": "single", "text": "Как в культурно-историческом подходе Л. С. Выготского называется вращивание внешней деятельности и ее средств во внутренний план?", "options": ["Конвергенция", "Интериоризация", "Аффективное обобщение", "Эмоциональная синтония"], "ans": 1, "explain": "Интериоризация – главный механизм развития по Выготскому, переход ВПФ из внешнего во внутреннее."}, {"id": "vs_t10", "type": "single", "text": "В каком порядке высшая психическая функция проходит стадии своего становления (шестой закон Л. С. Выготского)?", "options": ["От интерпсихической (между людьми) к интрапсихической (внутриличностной)", "От интрапсихической (внутренней) к интерпсихической (совместной)", "От произвольного управления к непроизвольной натуральной реакции", "От абстрактного мышления к сенсомоторной координации"], "ans": 0, "explain": "По шестому закону Выготского ВПФ сначала существует между людьми (интерпсихически), затем становится внутренней (интрапсихически)."}, {"id": "vs_t11", "type": "single", "text": "Между какими уровнями располагается зона ближайшего развития по Л. С. Выготскому?", "options": ["Между зоной стабильного возраста и зоной возрастного кризиса", "Между зоной предметных действий и зоной речевого общения", "Между зоной низших функций и зоной высших функций", "Между зоной актуального и зоной потенциального развития"], "ans": 3, "explain": "ЗБР находится между зоной актуального развития и зоной потенциального развития (седьмой закон Выготского)."}, {"id": "vs_t12", "type": "match", "text": "Соотнесите возрастной период с ведущим познавательным процессом по восьмому закону Л. С. Выготского.", "left": ["Раннее детство", "Дошкольный возраст", "Младший школьный возраст", "Подростковый возраст"], "right": ["Восприятие", "Словесно-логическое мышление", "Память", "Абстрактное мышление"], "ans": [0, 2, 1, 3], "explain": "Восьмой закон Выготского: раннее детство – восприятие, дошкольный – память, младший школьный – словесно-логическое мышление, подростковый – абстрактное."}, {"id": "vs_t13", "type": "multi", "text": "Какие два компонента составляют структуру психологического возраста в девятом законе Л. С. Выготского?", "options": ["Уровень биологического созревания организма", "Социальная ситуация развития", "Набор усвоенных предметных знаний", "Возрастные психологические новообразования"], "ans": [1, 3], "explain": "Структура психологического возраста: социальная ситуация развития и возрастные новообразования."}, {"id": "vs_t14", "type": "multi", "text": "Какие утверждения соответствуют признакам ведущей деятельности по А. Н. Леонтьеву?", "options": ["Формирование основных возрастных новообразований личности", "Возникновение новых видов деятельности, один из которых позже станет ведущим", "Преобладание данного занятия по числу часов в суточном режиме дня", "Формирование и перестройка отдельных психических и познавательных процессов"], "ans": [0, 1, 3], "explain": "Ведущая деятельность определяется тремя развивающими признаками, а не временем, затраченным на нее."}, {"id": "vs_t15", "type": "single", "text": "Какое понятие из деятельностного подхода А. Н. Леонтьева объясняет смену одной ведущей деятельности другой?", "options": ["Соподчинение мотивов", "Эмоциональная децентрация", "Сдвиг мотива на цель", "Сенсомоторная координация"], "ans": 2, "explain": "Переход от одного ведущего вида деятельности к другому происходит через механизм сдвига мотива на цель."}, {"id": "vs_t16", "type": "single", "text": "На какие две линии, согласно Д. Б. Эльконину, разделяются отношения ребенка с окружающим миром?", "options": ["«Ребенок – социальная среда» и «ребенок – биологическая наследственность»", "«Ребенок – общественный взрослый» и «ребенок – общественный предмет»", "«Ребенок – близкий взрослый» и «ребенок – референтная группа»", "«Ребенок – игровая ситуация» и «ребенок – учебная задача»"], "ans": 1, "explain": "Две линии по Эльконину: «ребенок – общественный взрослый» (мотивационная сфера) и «ребенок – общественный предмет» (познавательная сфера)."}, {"id": "vs_t17", "type": "single", "text": "Какое событие отмечает завершение кризиса новорожденности и начало периода младенчества?", "options": ["Появление комплекса оживления", "Возникновение акта хватания", "Угасание защитных световых рефлексов", "Появление первых слов автономной речи"], "ans": 0, "explain": "Появление комплекса оживления (около 1,5–2 месяцев) знаменует окончание кризиса новорожденности."}, {"id": "vs_t18", "type": "single", "text": "Как в лекции 3 обозначается социальная ситуация полной слитности младенца и взрослого?", "options": ["Ситуация «Пра-мы»", "Ситуация опережающего обучения", "Ситуация совместного образца", "Система «Я сам»"], "ans": 0, "explain": "В младенчестве социальная ситуация развития – слитность ребенка и взрослого («Пра-мы»)."}, {"id": "vs_t19", "type": "multi", "text": "Какие три признака выделяются для кризиса первого года жизни?", "options": ["Эмоциональная синтония", "Ходьба", "Гипобулические реакции", "Автономная речь"], "ans": [1, 2, 3], "explain": "Признаки кризиса 1 года: ходьба, автономная речь, гипобулические реакции."}, {"id": "vs_t20", "type": "single", "text": "Какой тип общения со взрослыми характерен для раннего детства (1–3 года)?", "options": ["Внеситуативно-личностный (обсуждение поступков и отношений)", "Ситуационно-личностный (непосредственно-эмоциональный)", "Внеситуативно-познавательный (обсуждение устройства мира)", "Ситуативно-деловой (предметно-опосредованный)"], "ans": 3, "explain": "В 1–3 года общение становится ситуативно-деловым, предметно-опосредованным."}, {"id": "vs_t21", "type": "single", "text": "Какой вид мышления складывается в раннем детстве (1–3 года)?", "options": ["Наглядно-действенное мышление", "Абстрактно-теоретическое мышление", "Словесно-логическое мышление", "Наглядно-образное мышление"], "ans": 0, "explain": "Раннее детство – наглядно-действенное мышление (ребенок решает задачу через практическое действие с предметом)."}, {"id": "vs_t22", "type": "multi", "text": "Какие симптомы относятся к «семизвездию» кризиса трех лет по Л. С. Выготскому?", "options": ["Строптивость", "Обесценивание взрослых", "Своеволие", "Манерничанье"], "ans": [0, 1, 2], "explain": "Семизвездие 3 лет: негативизм, упрямство, строптивость, своеволие, протест-бунт, обесценивание взрослых, стремление к деспотизму."}, {"id": "vs_t23", "type": "single", "text": "Какие два отечественных психолога, помимо Л. С. Выготского, выделяли воображение в качестве ведущего познавательного процесса дошкольного возраста?", "options": ["В. В. Давыдов и Е. Е. Кравцова", "У. Штерн и А. Валлон", "С. Л. Рубинштейн и Л. И. Божович", "А. Н. Леонтьев и Д. Б. Эльконин"], "ans": 0, "explain": "В дошкольном возрасте ведущими процессами выступают память (по Выготскому) и воображение (по В. В. Давыдову и Е. Е. Кравцовой)."}, {"id": "vs_t24", "type": "single", "text": "В чем состоит основное содержание сюжетно-ролевой игры в дошкольном возрасте (3–7 лет)?", "options": ["Усвоение способов употребления бытовых предметов", "Овладение общими способами решения учебных задач", "Поиск индивидуального стиля умственной деятельности", "Воссоздание и освоение отношений между людьми"], "ans": 3, "explain": "Содержание сюжетно-ролевой игры – воссоздание и освоение отношений между людьми."}, {"id": "vs_t25", "type": "single", "text": "Какое название получил в современных исследованиях симптомокомплекс кризиса семи лет?", "options": ["Чувство взрослости", "Эмоциональная децентрация", "Самосознание «Я сам»", "Чувство социальной компетентности"], "ans": 3, "explain": "Симптомокомплекс кризиса 7 лет – «чувство социальной компетентности» (Лекция 3, слайд 22)."}, {"id": "vs_t26", "type": "single", "text": "Какое из перечисленных звеньев НЕ входит в пятикомпонентную структуру учебной деятельности младшего школьника (по слайду 24 лекции 3)?", "options": ["Учебная задача", "Игровое действие по правилам", "Действие контроля и действие оценки", "Учебная мотивация"], "ans": 1, "explain": "Пять звеньев учебной деятельности: учебная мотивация, учебная задача, учебные действия, действие контроля, действие оценки."}, {"id": "vs_t27", "type": "single", "text": "Какое психологическое новообразование является главным в подростковом возрасте (11–15 лет)?", "options": ["Внутренний план действий", "Чувство социальной компетентности", "Соподчинение мотивов", "Чувство взрослости"], "ans": 3, "explain": "Главное психологическое новообразование подросткового возраста – чувство взрослости."}, {"id": "vs_t28", "type": "single", "text": "Как соотносится стремление к конформности и к уникальности у младших (11–13 лет) и старших (14–15 лет) подростков?", "options": ["Младшие чаще стремятся выделяться, старшие – «быть как все»", "Оба стремления полностью угасают после перехода в 7 класс", "Младшие чаще стремятся «быть как все», старшие – выделяться", "Младшие и старшие подростки ориентируются только на взрослых"], "ans": 2, "explain": "Младшие подростки чаще стремятся слиться с группой («быть как все»), старшие – подчеркнуть индивидуальность."}, {"id": "vs_t29", "type": "single", "text": "Какой вид деятельности становится ведущим в период юности (15–17/20 лет)?", "options": ["Сюжетно-ролевое освоение социальных норм", "Овладение общими способами учебной деятельности", "Интимно-личностное общение в группе сверстников", "Учебно-профессиональное и личностное самоопределение"], "ans": 3, "explain": "Ведущая деятельность в юности – самоопределение (учебно-профессиональная деятельность)."}, {"id": "vs_t30", "type": "match", "text": "Соотнесите возрастной период и ведущую деятельность по Д. Б. Эльконину.", "left": ["Младенчество (0–1 год)", "Раннее детство (1–3 года)", "Дошкольное детство (3–7 лет)", "Младшее школьное детство (7–10 лет)"], "right": ["Сюжетно-ролевая игра", "Предметно-манипулятивная деятельность", "Учебная деятельность", "Эмоционально-личностное общение со взрослым"], "ans": [3, 1, 0, 2], "explain": "Чередование линий «мир людей» и «мир предметов/знаний» в периодизации Эльконина."}], "cases": [{"id": "vs_c1", "type": "single", "text": "За лето ученик 6 класса вытянулся на семь сантиметров, а в сентябре стал решать алгебраические задачи, рассуждая от общего правила к частному. Как развести эти два изменения в категориях возрастной психологии?", "options": ["Увеличение длины тела – развитие, переход к новому способу рассуждения – созревание", "Увеличение длины тела – рост, переход к новому способу рассуждения – развитие", "Оба изменения отражают только социальный аспект возраста", "Оба изменения относятся исключительно к биологическому созреванию"], "ans": 1, "explain": "Количественное увеличение размеров – рост; качественная перестройка психики – развитие."}, {"id": "vs_c2", "type": "single", "text": "Двум выпускникам по восемнадцать лет: первый самостоятельно планирует учебу и подработку, берет ответственность за решения; второй во всем полагается на указания родителей. Какие два аспекта возраста здесь расходятся?", "options": ["Хронологический и психологический возраст", "Биологический и хронологический возраст", "Созревание и рост", "Филогенез и онтогенез"], "ans": 0, "explain": "Паспортный (хронологический) возраст одинаков, а психологический возраст (зрелость самосознания и ответственности) разный."}, {"id": "vs_c3", "type": "single", "text": "Младший брат (2 года) и старший (13 лет) растут в одной семье с частыми спорами родителей. Старший стал тревожным и замкнутым, а младший продолжает спокойно играть. Какой закон Л. С. Выготского объясняет эту разницу?", "options": ["Пятый закон – сочетание эволюции и инволюции", "Первый закон – закон о роли среды", "Второй закон – закон цикличности развития", "Четвертый закон – закон метаморфозы"], "ans": 1, "explain": "По первому закону Выготского среда влияет на ребенка не напрямую, а через его собственное осмысление и отношение к ситуации."}, {"id": "vs_c4", "type": "single", "text": "Второклассник легко решает задачи в одно действие, а задачу в два действия осиливает только после наводящего вопроса учителя; через две недели он решает такие задачи самостоятельно. Какой закон Л. С. Выготского иллюстрирует эта работа педагога?", "options": ["Шестой закон – закон развития высших психических функций", "Восьмой закон – закон системного строения сознания", "Седьмой закон – закон ведущей роли обучения", "Третий закон – закон неравномерности развития"], "ans": 2, "explain": "Обучение в зоне ближайшего развития забегает вперед и ведет развитие за собой (седьмой закон Выготского)."}, {"id": "vs_c5", "type": "single", "text": "В 5 классе школьник полгода почти не менял манеру рассуждений, а затем за одну четверть резко освоил решение текстовых задач через уравнения. Какой закон Л. С. Выготского описывает такой скачкообразный темп изменений?", "options": ["Седьмой закон – закон ведущей роли обучения", "Первый закон – закон о роли среды", "Пятый закон – сочетание эволюции и инволюции", "Второй закон – закон цикличности развития"], "ans": 3, "explain": "Закон цикличности: развитие идет не по прямой, а циклами – периоды замедления сменяются бурным подъемом."}, {"id": "vs_c6", "type": "single", "text": "Пятилетняя девочка в игре «больница» хочет сразу съесть принесенную конфету, но удерживается и ждет конца игры, потому что «врач на приеме не ест». Какие новообразования дошкольного возраста здесь проявляются?", "options": ["Чувство социальной компетентности и самооценка", "Соподчинение мотивов и произвольность поведения", "Эмоциональная синтония и потребность в общении", "Рефлексия и внутренний план действий"], "ans": 1, "explain": "Игровое правило становится сильнее сиюминутного желания – соподчинение мотивов и произвольность поведения."}, {"id": "vs_c7", "type": "single", "text": "Шестилетняя девочка уверенно читает и считает, но на пробном занятии отказывается выполнять задания по инструкции, встает из-за парты и говорит, что пойдет в школу ради красивого ранца. Чего ей пока не хватает?", "options": ["Морфофизиологической готовности к школе", "Предметной готовности к школе", "Наглядно-действенного мышления", "Психологической готовности к школе"], "ans": 3, "explain": "Предметные навыки (чтение и счет) есть, но не сформирована психологическая готовность (позиция школьника, учебная мотивация, произвольность)."}, {"id": "vs_c8", "type": "single", "text": "Ученик 3 класса получил четверку и сильно расстроился; на слова мамы, что оценка хорошая, он ответил: «Но учительница сказала, что я мог лучше!». Что объясняет силу такой реакции?", "options": ["Стремление к исповедальному общению со взрослым на равных", "Центральная роль отношений «ребенок – учитель» и авторитета педагога", "Проявление симптомов кризиса семи лет и манерничанья", "Ведущая роль референтной группы сверстников"], "ans": 1, "explain": "В младшем школьном возрасте отношения «ребенок – учитель» становятся центральными и напрямую влияют на самооценку."}, {"id": "vs_c9", "type": "single", "text": "Семиклассник резко вспылил, когда отец приказным тоном запретил ему гулять со словами «Я лучше знаю, с кем тебе дружить». Что лежит в основе такого конфликта?", "options": ["Отсутствие у семиклассника произвольного внимания и памяти", "Стремление подростка вернуть слитные отношения с родителями", "Сохранение взрослым детских форм контроля и обесценивание дружбы подростка", "Несформированность словесно-логического мышления"], "ans": 2, "explain": "Конфликты со взрослыми в подростковом возрасте вызваны детскими методами контроля и обесцениванием значимой дружбы."}, {"id": "vs_c10", "type": "single", "text": "Одиннадцатиклассница сама обратилась к отцу за советом о выборе вуза, но подчеркнула, что окончательное решение примет самостоятельно. Какую тенденцию общения в юности показывает эта ситуация?", "options": ["Рост авторитета взрослого в жизненных вопросах при сохранении автономии", "Переход к ситуативно-деловому общению вокруг предмета", "Потерю интереса к общению со сверстниками в пользу семьи", "Возврат к безоговорочному подчинению авторитету взрослого"], "ans": 0, "explain": "В юности авторитет взрослых снова растет как носителей опыта, но молодой человек отстаивает автономию решений."}]};
+let answers = {};
+let startedAt = null;
+let timerId = null;
+
+function allQuestions() { return VARIANT.theory.concat(VARIANT.cases); }
+
+function updateProgress() {
+  const all = allQuestions();
+  const cnt = all.filter(q => isAnswered(q, answers[q.id])).length;
+  document.getElementById("tb-progress").textContent = cnt + " / " + all.length;
+  document.getElementById("progress-fill").style.width = Math.round((cnt / all.length) * 100) + "%";
+  try { localStorage.setItem("vp_self_v2", JSON.stringify(answers)); } catch (e) {}
+}
+
+document.getElementById("btn-start").addEventListener("click", () => {
+  try {
+    const saved = localStorage.getItem("vp_self_v2");
+    if (saved) answers = JSON.parse(saved) || {};
+  } catch (e) { answers = {}; }
+  startedAt = Date.now();
+  const tl = document.getElementById("theory-list");
+  const cl = document.getElementById("cases-list");
+  tl.innerHTML = "";
+  cl.innerHTML = "";
+  VARIANT.theory.forEach((q, i) => tl.appendChild(renderQuestionCard(q, i + 1, answers, updateProgress)));
+  VARIANT.cases.forEach((q, i) => cl.appendChild(renderQuestionCard(q, 31 + i, answers, updateProgress)));
+  updateProgress();
+  document.getElementById("screen-start").classList.add("hidden");
+  document.getElementById("screen-quiz").classList.remove("hidden");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  if (timerId) clearInterval(timerId);
+  timerId = setInterval(() => {
+    document.getElementById("tb-timer").textContent = formatTime(Math.floor((Date.now() - startedAt) / 1000));
+  }, 1000);
+});
+
+document.getElementById("btn-submit").addEventListener("click", () => {
+  const all = allQuestions();
+  const cnt = all.filter(q => isAnswered(q, answers[q.id])).length;
+  const warn = document.getElementById("unanswered-warn");
+  if (cnt < all.length && !confirm(`Вы ответили на ${cnt} из ${all.length} заданий. Завершить тест сейчас?`)) {
+    warn.textContent = `Осталось без ответа заданий: ${all.length - cnt}.`;
+    warn.classList.remove("hidden");
+    return;
+  }
+  warn.classList.add("hidden");
+  if (timerId) clearInterval(timerId);
+  const elapsed = Math.floor((Date.now() - startedAt) / 1000);
+
+  let theoryScore = 0, casesScore = 0;
+  const review = document.getElementById("res-review");
+  review.innerHTML = `<div class="section-title">Разбор ответов</div>`;
+
+  all.forEach((q, idx) => {
+    const num = idx + 1;
+    const isCase = idx >= 30;
+    const ua = answers[q.id];
+    const ok = gradeClosed(q, ua);
+    if (ok) { if (isCase) casesScore++; else theoryScore++; }
+
+    let rightText = "", userText = "";
+    if (q.type === "single") {
+      rightText = q.options[q.ans];
+      userText = typeof ua === "number" ? q.options[ua] : "не выбран";
+    } else if (q.type === "multi") {
+      rightText = q.ans.map(i => q.options[i]).join("; ");
+      userText = (Array.isArray(ua) && ua.length) ? ua.map(i => q.options[i]).join("; ") : "не выбрано";
+    } else if (q.type === "match") {
+      rightText = q.left.map((l, i) => `${l} – ${q.right[q.ans[i]]}`).join("; ");
+      userText = (Array.isArray(ua) && ua.some(x => typeof x === "number"))
+        ? q.left.map((l, i) => `${l} – ${typeof ua[i] === "number" ? q.right[ua[i]] : "не выбрано"}`).join("; ")
+        : "не выбрано";
+    }
+
+    const div = document.createElement("div");
+    div.className = "rev-item " + (ok ? "ok" : "bad");
+    div.innerHTML = `<div><strong>${num}. ${q.text}</strong></div>
+      <div style="margin-top:4px;"><strong>Ваш ответ:</strong> ${userText}</div>
+      <div style="margin-top:4px; color:${ok ? 'var(--ok)' : 'var(--bad)'}; font-weight:600;">${ok ? 'Верно (+1)' : 'Неверно (0)'}</div>
+      <div class="rev-etalon"><strong>Верный ответ:</strong> ${rightText}${q.explain ? '<br><em>' + q.explain + '</em>' : ''}</div>`;
+    review.appendChild(div);
+  });
+
+  const total = theoryScore + casesScore;
+  const percent = Math.round((total / 40) * 100);
+  const passed = percent >= PASS_PERCENT;
+  try { localStorage.removeItem("vp_self_v2"); } catch (e) {}
+
+  const banner = document.getElementById("result-banner");
+  banner.className = "result-banner " + (passed ? "pass" : "fail");
+  document.getElementById("res-grade").textContent = passed ? "ЗАЧЕТ" : "НЕЗАЧЕТ";
+  document.getElementById("res-meta").innerHTML = `Результат: <strong>${percent}%</strong> (${total} из 40 баллов) · Время: ${formatTime(elapsed)}`;
+  document.getElementById("res-stats").innerHTML = `
+    <div class="stat-box"><div class="sl">Теория</div><div class="sv">${theoryScore} / 30</div></div>
+    <div class="stat-box"><div class="sl">Педагогические кейсы</div><div class="sv">${casesScore} / 10</div></div>
+  `;
+
+  document.getElementById("screen-quiz").classList.add("hidden");
+  document.getElementById("screen-result").classList.remove("hidden");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+document.getElementById("btn-restart").addEventListener("click", () => {
+  answers = {};
+  document.getElementById("screen-result").classList.add("hidden");
+  document.getElementById("screen-start").classList.remove("hidden");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+</script>
+</body>
+</html>
