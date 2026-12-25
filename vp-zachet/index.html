@@ -279,12 +279,16 @@ if (urlV && EXAM_VARIANTS[urlV]) selectV(urlV);
 function curVariant() { return EXAM_VARIANTS[state.v]; }
 function allQuestions() { const v = curVariant(); return v.theory.concat(v.cases); }
 
+function draftKey() {
+  return "vp_exam2_v" + state.v + "_" + (state.fio + "_" + state.group).toLowerCase().replace(/\s+/g, "_");
+}
+
 function updateProgress() {
   const all = allQuestions();
   const cnt = all.filter(q => isAnswered(q, state.answers[q.id])).length;
   document.getElementById("tb-progress").textContent = cnt + " / " + all.length;
   document.getElementById("progress-fill").style.width = Math.round((cnt / all.length) * 100) + "%";
-  try { localStorage.setItem("vp_exam2_v" + state.v, JSON.stringify(state.answers)); } catch (e) {}
+  try { localStorage.setItem(draftKey(), JSON.stringify(state.answers)); } catch (e) {}
 }
 
 btnStart.addEventListener("click", () => {
@@ -292,7 +296,7 @@ btnStart.addEventListener("click", () => {
   state.group = inpGroup.value.trim();
   state.tabSwitches = 0;
   try {
-    const saved = localStorage.getItem("vp_exam2_v" + state.v);
+    const saved = localStorage.getItem(draftKey());
     state.answers = saved ? (JSON.parse(saved) || {}) : {};
   } catch (e) { state.answers = {}; }
   state.startedAt = Date.now();
@@ -344,7 +348,7 @@ document.getElementById("btn-submit").addEventListener("click", () => {
   const total = theoryScore + casesScore;
   const percent = Math.round((total / 40) * 100);
   const status = percent >= PASS_PERCENT ? "ЗАЧЕТ" : "НЕЗАЧЕТ";
-  try { localStorage.removeItem("vp_exam2_v" + state.v); } catch (e) {}
+  try { localStorage.removeItem(draftKey()); } catch (e) {}
 
   const finishedAt = new Date().toLocaleString("ru-RU");
   lastProtocol = [
